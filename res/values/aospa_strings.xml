@@ -16,6 +16,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
 <!-- Paranoid Maintainer -->
-    <string name="Paranoid_maintainer">Who\'s to blame</string>
+    <string name="Paranoid_maintainer">GazaOS Maintainer</string>
     
 </resources>

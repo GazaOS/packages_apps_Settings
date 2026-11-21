@@ -194,7 +194,7 @@ fun rememberHomepageCatalog(
     builder.add(
         HomepageItem(
             key = "top_level_lunaris",
-            title = "Singularity",
+            title = "Gaza Lab",
             summary = stringResource(R.string.lunaris_dashboard_summary),
             iconRes = R.drawable.ic_settings_lunaris_filled,
         )

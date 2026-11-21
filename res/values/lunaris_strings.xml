@@ -155,6 +155,12 @@
     <string name="vpn_enforce_dns_title">Disable for VPN</string>
     <string name="vpn_enforce_dns_summary">Disable the private DNS when connected to a VPN\nWill restore upon disconnecting</string>
 
+    <!-- GazaOS Customization Hub -->
+    <string name="lunaris_dashboard_title">Gaza Lab</string>
+    <string name="lunaris_dashboard_summary">Customize status bar, quick settings, lock screen, and system styles</string>
+    <string name="gazaos_dashboard_title">Gaza Lab</string>
+    <string name="gazaos_dashboard_summary">Customize status bar, quick settings, lock screen, and system styles</string>
+
     <!-- Model and Hardware -->
     <string name="lunaris_version">GazaOS Version</string>
     <string name="gazaos_version">GazaOS Version</string>
