@@ -67,6 +67,10 @@ class LineageVersionDetailPreference :
         if (!gazaosVer.isNullOrEmpty()) {
             return gazaosVer
         }
+        val crVer = SystemProperties.get(CRDROID_VERSION_PROPERTY)
+        if (!crVer.isNullOrEmpty()) {
+            return crVer
+        }
         return SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown))
     }
 
@@ -108,6 +112,7 @@ class LineageVersionDetailPreference :
         const val DELAY_TIMER_MILLIS = 500L
 
         const val GAZAOS_VERSION_PROPERTY: String = "ro.gazaos.build.version"
+        const val CRDROID_VERSION_PROPERTY: String = "ro.crdroid.build.version"
         const val LINEAGE_VERSION_PROPERTY: String = "ro.lunaris.build.version"
 
         const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"

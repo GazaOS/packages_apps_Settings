@@ -29,6 +29,7 @@ public class ParanoidMaintainerPreferenceController extends BasePreferenceContro
 
     private static final String TAG = "ParanoidMaintainerPreferenceController";
     private static final String KEY_GAZAOS_MAINTAINER_PROP = "ro.gazaos.maintainer";
+    private static final String KEY_CRDROID_MAINTAINER_PROP = "ro.crdroid.maintainer";
     private static final String ROM_PROPERTY = "ro.lunaris.maintainer";
 
     public ParanoidMaintainerPreferenceController(Context context, String key) {
@@ -43,6 +44,10 @@ public class ParanoidMaintainerPreferenceController extends BasePreferenceContro
         String maintainer = SystemProperties.get(KEY_GAZAOS_MAINTAINER_PROP);
         if (!TextUtils.isEmpty(maintainer)) {
             return maintainer;
+        }
+        String crMaintainer = SystemProperties.get(KEY_CRDROID_MAINTAINER_PROP);
+        if (!TextUtils.isEmpty(crMaintainer)) {
+            return crMaintainer;
         }
         return SystemProperties.get(ROM_PROPERTY,
                 this.mContext.getString(R.string.device_info_default));

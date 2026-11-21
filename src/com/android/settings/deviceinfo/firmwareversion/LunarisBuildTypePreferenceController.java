@@ -30,6 +30,7 @@ public class LunarisBuildTypePreferenceController extends BasePreferenceControll
     private static final String TAG = "LunarisBuildTypePreferenceController";
     private static final String KEY_GAZAOS_BUILD_TYPE_PROP = "ro.gazaos.build.type";
     private static final String KEY_GAZAOS_PACKAGE_PROP = "ro.gazaos.package.type";
+    private static final String KEY_CRDROID_BUILD_TYPE_PROP = "ro.crdroid.build.type";
     private static final String ROM_PROPERTY = "ro.lunaris.package.type";
 
     public LunarisBuildTypePreferenceController(Context context, String key) {
@@ -44,6 +45,10 @@ public class LunarisBuildTypePreferenceController extends BasePreferenceControll
         String buildType = SystemProperties.get(KEY_GAZAOS_BUILD_TYPE_PROP);
         if (!TextUtils.isEmpty(buildType)) {
             return buildType;
+        }
+        String crBuildType = SystemProperties.get(KEY_CRDROID_BUILD_TYPE_PROP);
+        if (!TextUtils.isEmpty(crBuildType)) {
+            return crBuildType;
         }
         String packageType = SystemProperties.get(KEY_GAZAOS_PACKAGE_PROP);
         if (!TextUtils.isEmpty(packageType)) {

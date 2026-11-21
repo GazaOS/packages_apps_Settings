@@ -43,6 +43,7 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
     private static final String KEY_GAZAOS_VERSION_PROP = "ro.gazaos.build.version";
+    private static final String KEY_CRDROID_VERSION_PROP = "ro.crdroid.build.version";
     private static final String KEY_LINEAGE_VERSION_PROP = "ro.lunaris.build.version";
 
     private static final String PLATLOGO_PACKAGE_NAME = "org.lineageos.lineageparts";
@@ -81,6 +82,10 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
         String version = SystemProperties.get(KEY_GAZAOS_VERSION_PROP);
         if (!TextUtils.isEmpty(version)) {
             return version;
+        }
+        String crVersion = SystemProperties.get(KEY_CRDROID_VERSION_PROP);
+        if (!TextUtils.isEmpty(crVersion)) {
+            return crVersion;
         }
         return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
                 mContext.getString(R.string.unknown));
