@@ -28,6 +28,8 @@ import com.android.settings.core.BasePreferenceController;
 public class LunarisBuildTypePreferenceController extends BasePreferenceController {
 
     private static final String TAG = "LunarisBuildTypePreferenceController";
+    private static final String KEY_GAZAOS_BUILD_TYPE_PROP = "ro.gazaos.build.type";
+    private static final String KEY_GAZAOS_PACKAGE_PROP = "ro.gazaos.package.type";
     private static final String ROM_PROPERTY = "ro.lunaris.package.type";
 
     public LunarisBuildTypePreferenceController(Context context, String key) {
@@ -39,8 +41,15 @@ public class LunarisBuildTypePreferenceController extends BasePreferenceControll
     }
 
     public CharSequence getSummary() {
-        String rom = SystemProperties.get(ROM_PROPERTY,
+        String buildType = SystemProperties.get(KEY_GAZAOS_BUILD_TYPE_PROP);
+        if (!TextUtils.isEmpty(buildType)) {
+            return buildType;
+        }
+        String packageType = SystemProperties.get(KEY_GAZAOS_PACKAGE_PROP);
+        if (!TextUtils.isEmpty(packageType)) {
+            return packageType;
+        }
+        return SystemProperties.get(ROM_PROPERTY,
                 this.mContext.getString(R.string.device_info_default));
-        return rom;
     }
 }

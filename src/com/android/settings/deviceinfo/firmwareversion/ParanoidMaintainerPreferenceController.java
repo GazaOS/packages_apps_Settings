@@ -28,6 +28,7 @@ import com.android.settings.core.BasePreferenceController;
 public class ParanoidMaintainerPreferenceController extends BasePreferenceController {
 
     private static final String TAG = "ParanoidMaintainerPreferenceController";
+    private static final String KEY_GAZAOS_MAINTAINER_PROP = "ro.gazaos.maintainer";
     private static final String ROM_PROPERTY = "ro.lunaris.maintainer";
 
     public ParanoidMaintainerPreferenceController(Context context, String key) {
@@ -39,8 +40,11 @@ public class ParanoidMaintainerPreferenceController extends BasePreferenceContro
     }
 
     public CharSequence getSummary() {
-        String rom = SystemProperties.get(ROM_PROPERTY,
+        String maintainer = SystemProperties.get(KEY_GAZAOS_MAINTAINER_PROP);
+        if (!TextUtils.isEmpty(maintainer)) {
+            return maintainer;
+        }
+        return SystemProperties.get(ROM_PROPERTY,
                 this.mContext.getString(R.string.device_info_default));
-        return rom;
     }
 }

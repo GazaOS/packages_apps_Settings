@@ -62,8 +62,13 @@ class LineageVersionDetailPreference :
         preference.onPreferenceClickListener = this
     }
 
-    override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
+    override fun getSummary(context: Context): CharSequence {
+        val gazaosVer = SystemProperties.get(GAZAOS_VERSION_PROPERTY)
+        if (!gazaosVer.isNullOrEmpty()) {
+            return gazaosVer
+        }
+        return SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown))
+    }
 
     // return true swallows the click event, while return false will start the intent
     override fun onPreferenceClick(preference: Preference): Boolean {
@@ -102,6 +107,7 @@ class LineageVersionDetailPreference :
         const val ACTIVITY_TRIGGER_COUNT = 3
         const val DELAY_TIMER_MILLIS = 500L
 
+        const val GAZAOS_VERSION_PROPERTY: String = "ro.gazaos.build.version"
         const val LINEAGE_VERSION_PROPERTY: String = "ro.lunaris.build.version"
 
         const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"
