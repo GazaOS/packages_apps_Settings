@@ -49,6 +49,14 @@ public class AboutDeviceNamePreferenceController extends BasePreferenceControlle
 
     @Override
     public CharSequence getSummary() {
+        String customDevice = SystemProperties.get("ro.gazaos.device");
+        if (!TextUtils.isEmpty(customDevice)) {
+            return customDevice;
+        }
+        String crDevice = SystemProperties.get("ro.crdroid.device");
+        if (!TextUtils.isEmpty(crDevice)) {
+            return crDevice;
+        }
         String deviceBrand = SystemProperties.get(KEY_BRAND_NAME_PROP,
                 mContext.getString(R.string.device_info_default));
         String deviceCodename = SystemProperties.get(KEY_DEVICE_NAME_PROP,
