@@ -434,4 +434,9 @@
     <!-- Backup -->
     <string name="local_app_backup_restore_title">Local app backup and restore</string>
     <string name="local_app_backup_restore_summary">Save APKs and app data as normal tar archives in internal storage</string>
+
+    <!-- Palestine Solidarity & Support -->
+    <string name="palestine_support_title">Palestine Solidarity &amp; Support</string>
+    <string name="palestine_support_summary">Stand with Palestine — Humanitarian relief &amp; aid resources</string>
+    <string name="palestine_support_message">GazaOS stands in unwavering solidarity with the people of Palestine. Dedicated to peace, dignity, and humanitarian support.</string>
 </resources>

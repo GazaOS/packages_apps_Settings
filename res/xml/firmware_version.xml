@@ -58,6 +58,17 @@
         settings:enableCopying="true"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.ParanoidMaintainerPreferenceController"/>
 
+    <!-- Palestine Solidarity & Support -->
+    <Preference
+        android:key="palestine_support"
+        android:title="@string/palestine_support_title"
+        android:summary="@string/palestine_support_summary"
+        android:icon="@drawable/ic_palestine_flag">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://www.palestinercs.org/" />
+    </Preference>
+
     <!-- Security patch -->
     <Preference
         android:key="security_key"
