@@ -131,16 +131,6 @@
         </Preference>
 
         <Preference
-            android:key="gazaos_dev_stone_maintainer"
-            android:title="@string/gazaos_dev_stone_maintainer_title"
-            android:summary="@string/gazaos_dev_stone_maintainer_summary"
-            settings:enableCopying="true">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://github.com/Parvez52" />
-        </Preference>
-
-        <Preference
             android:key="gazaos_dev_architecture"
             android:title="@string/gazaos_dev_architecture_title"
             android:summary="@string/gazaos_dev_architecture_summary"

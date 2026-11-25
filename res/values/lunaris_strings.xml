@@ -463,8 +463,6 @@
     <string name="gazaos_dev_build_date_title">Build date</string>
     <string name="gazaos_dev_lead_title">Lead developer</string>
     <string name="gazaos_dev_lead_summary">Farhan Muh Tasim (@Gtajisan / @frnAlt)</string>
-    <string name="gazaos_dev_stone_maintainer_title">Device maintainer (stone)</string>
-    <string name="gazaos_dev_stone_maintainer_summary">Masud Parvez (@Parvez52)</string>
     <string name="gazaos_dev_architecture_title">ROM architecture</string>
     <string name="gazaos_dev_architecture_summary">Hybrid AOSP 16.2 · Lunaris-AOSP, crDroid &amp; LineageOS</string>
     <string name="gazaos_dev_github_title">Source code</string>
