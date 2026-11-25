@@ -128,7 +128,7 @@ internal fun TileSize.fixedHeight(): Dp? = when (this) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun IconShape.containerShape(): Shape = when (this) {
-    IconShape.SQUIRCLE -> RoundedCornerShape(percent = 30)
+    IconShape.SQUIRCLE -> RoundedCornerShape(percent = 32)
     IconShape.CIRCLE -> CircleShape
     IconShape.ARROW -> MaterialShapes.Arrow.toShape()
     IconShape.PILL -> MaterialShapes.Pill.toShape()
@@ -248,6 +248,10 @@ internal fun HomepageTile(
         shape = RoundedCornerShape(style.corner),
         color = cardSurfaceColor(backdrop),
         contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(
+            0.5.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+        ),
     ) {
         Box {
             if (backdrop != null) CardBackdrop(backdrop)
@@ -440,6 +444,10 @@ internal fun HomepageCard(
         shape = RoundedCornerShape(style.corner),
         color = cardSurfaceColor(backdrop),
         contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(
+            0.5.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+        ),
     ) {
         Box {
             if (backdrop != null) CardBackdrop(backdrop)

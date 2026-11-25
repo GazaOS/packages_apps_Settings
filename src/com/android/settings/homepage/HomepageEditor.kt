@@ -809,6 +809,14 @@ internal fun AppearancePanel(
 
             AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(bottom = 8.dp)) {
+                    SectionLabel("Style presets")
+                    ChipOptions(
+                        options = HomepagePreset.values().toList(),
+                        selected = layout.activePreset(),
+                        labelOf = { it.displayName() },
+                        onSelect = { onLayout(layout.applyPreset(it)) },
+                    )
+
                     SectionLabel("Search bar")
                     ChipOptions(
                         options = SearchBarPosition.values().toList(),
@@ -1132,7 +1140,7 @@ private fun SectionLabel(text: String) {
 @Composable
 private fun <T> ChipOptions(
     options: List<T>,
-    selected: T,
+    selected: T?,
     labelOf: (T) -> String,
     onSelect: (T) -> Unit,
 ) {
@@ -1239,6 +1247,12 @@ internal fun DividerStyle.displayName(): String = when (this) {
 internal fun HeaderSize.displayName(): String = when (this) {
     HeaderSize.LARGE -> "Large header"
     HeaderSize.COMPACT -> "Compact header"
+}
+
+internal fun HomepagePreset.displayName(): String = when (this) {
+    HomepagePreset.COLOR_OS -> "ColorOS"
+    HomepagePreset.HYPER_OS -> "HyperOS"
+    HomepagePreset.AOSP -> "AOSP"
 }
 
 internal fun HomepageLayout.inheritedColorLabel(): String =

@@ -84,6 +84,8 @@ enum class DividerStyle {
 
 enum class HeaderSize { LARGE, COMPACT }
 
+enum class HomepagePreset { COLOR_OS, HYPER_OS, AOSP }
+
 data class HeaderConfig(
     val showTitle: Boolean = true,
     val customTitle: String? = null,
@@ -114,7 +116,7 @@ data class HomepageLayout(
     val showSummaries: Boolean = true,
     val iconStyle: IconStyle = IconStyle.FILLED,
     val chevronStyle: ChevronStyle = ChevronStyle.PLAIN,
-    val cornerStyle: CornerStyle = CornerStyle.SOFT,
+    val cornerStyle: CornerStyle = CornerStyle.ROUNDED,
     val dividerStyle: DividerStyle = DividerStyle.INSET,
 ) {
 
@@ -233,6 +235,66 @@ data class HomepageLayout(
 
     fun resetSize(key: String): HomepageLayout =
         if (key in sizes) copy(sizes = sizes - key) else this
+
+    fun applyPreset(preset: HomepagePreset): HomepageLayout = when (preset) {
+        HomepagePreset.COLOR_OS -> copy(
+            sizes = emptyMap(),
+            header = header.copy(size = HeaderSize.COMPACT, avatarShape = IconShape.CIRCLE),
+            searchBar = SearchBarPosition.TOP,
+            searchBarBreak = false,
+            iconStyle = IconStyle.FILLED,
+            iconShape = IconShape.SQUIRCLE,
+            cornerStyle = CornerStyle.ROUNDED,
+            dividerStyle = DividerStyle.INSET,
+        )
+
+        HomepagePreset.HYPER_OS -> copy(
+            sizes = mapOf(
+                KEY_WIFI_TOGGLE to TileSize.ROW,
+                "top_level_connected_devices" to TileSize.ROW,
+            ),
+            header = header.copy(size = HeaderSize.COMPACT, avatarShape = IconShape.CIRCLE),
+            searchBar = SearchBarPosition.TOP,
+            searchBarBreak = false,
+            iconStyle = IconStyle.FILLED,
+            iconShape = IconShape.SQUIRCLE,
+            cornerStyle = CornerStyle.SOFT,
+            dividerStyle = DividerStyle.INSET,
+        )
+
+        HomepagePreset.AOSP -> copy(
+            sizes = mapOf(
+                KEY_WIFI_TOGGLE to TileSize.ROW,
+                "top_level_connected_devices" to TileSize.ROW,
+            ),
+            header = header.copy(size = HeaderSize.LARGE, avatarShape = IconShape.COOKIE_4),
+            searchBar = SearchBarPosition.BOTTOM,
+            searchBarBreak = false,
+            iconStyle = IconStyle.ACCENT,
+            iconShape = IconShape.CIRCLE,
+            cornerStyle = CornerStyle.ROUNDED,
+            dividerStyle = DividerStyle.INSET,
+        )
+    }
+
+    fun activePreset(): HomepagePreset? = when {
+        searchBar == SearchBarPosition.TOP &&
+            iconStyle == IconStyle.FILLED &&
+            iconShape == IconShape.SQUIRCLE &&
+            cornerStyle == CornerStyle.ROUNDED &&
+            sizes.isEmpty() -> HomepagePreset.COLOR_OS
+
+        searchBar == SearchBarPosition.TOP &&
+            iconStyle == IconStyle.FILLED &&
+            iconShape == IconShape.SQUIRCLE &&
+            cornerStyle == CornerStyle.SOFT -> HomepagePreset.HYPER_OS
+
+        searchBar == SearchBarPosition.BOTTOM &&
+            iconStyle == IconStyle.ACCENT &&
+            iconShape == IconShape.CIRCLE -> HomepagePreset.AOSP
+
+        else -> null
+    }
 
     fun visibleOrder(): List<String> = order.filterNot { it in hidden }
 

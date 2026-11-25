@@ -166,29 +166,31 @@ fun rememberHomepageCatalog(
         HomepageItem(
             key = KEY_WIFI_TOGGLE,
             title = "Wi-Fi",
-            summary = wifiSummary,
+            summary = wifiSummary ?: "Tap to toggle",
             icon = Icons.Outlined.Wifi,
             defaultIconColor = Color(0xFF1976D2),
+            defaultSize = TileSize.SMALL,
             kind = ItemKind.TOGGLE,
             navKey = "top_level_network",
         )
     )
     builder.add(
         HomepageItem(
-            key = "top_level_network",
-            title = "Network",
-            summary = "Mobile network, SIMs, hotspot",
-            icon = Icons.Outlined.Wifi,
-            defaultIconColor = Color(0xFF00897B),
+            key = "top_level_connected_devices",
+            title = "Connectivity",
+            summary = "Bluetooth, Cast",
+            icon = Icons.Outlined.Devices,
+            defaultIconColor = Color(0xFF0288D1),
+            defaultSize = TileSize.SMALL,
         )
     )
     builder.add(
         HomepageItem(
-            key = "top_level_connected_devices",
-            title = "Connectivity",
-            summary = "Bluetooth, pairing, Cast",
-            icon = Icons.Outlined.Devices,
-            defaultIconColor = Color(0xFF0288D1),
+            key = "top_level_network",
+            title = "Mobile & network",
+            summary = "SIMs, mobile data, hotspot",
+            icon = Icons.Outlined.Wifi,
+            defaultIconColor = Color(0xFF00897B),
         )
     )
     builder.add(
