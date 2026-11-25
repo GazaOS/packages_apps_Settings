@@ -15,6 +15,8 @@
  */
 package com.android.settings.homepage
 
+import android.os.Build
+import android.os.SystemProperties
 import androidx.annotation.DrawableRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Accessibility
@@ -42,6 +44,7 @@ import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -62,6 +65,7 @@ data class HomepageItem(
     val monoIcon: ImageVector? = null,
     val tintIcon: Boolean = true,
     val iconColor: Color? = null,
+    val defaultIconColor: Color? = null,
     val iconShape: IconShape? = null,
     val iconPosition: IconPosition? = null,
     val defaultSize: TileSize = TileSize.ROW,
@@ -124,6 +128,16 @@ private class CatalogBuilder {
     fun build() = HomepageCatalog(items.toList(), order.toList(), hidden.toSet())
 }
 
+private fun aboutDeviceSummary(): String {
+    val gazaVersion = SystemProperties.get("ro.gazaos.build.version")
+        .ifBlank { SystemProperties.get("ro.gazaos.version") }
+        .ifBlank { SystemProperties.get("ro.lunaris.build.version") }
+        .ifBlank { "16.2" }
+    val model = SystemProperties.get("ro.product.marketname")
+        .ifBlank { Build.MODEL }
+    return if (model.isNotBlank()) "GazaOS $gazaVersion · $model" else "GazaOS $gazaVersion"
+}
+
 @Composable
 fun rememberHomepageCatalog(
     isCommunalAvailable: Boolean,
@@ -137,45 +151,44 @@ fun rememberHomepageCatalog(
 ): HomepageCatalog {
     val builder = CatalogBuilder()
 
-    builder.addIf(
-        isGoogleAvailable,
+    builder.add(
         HomepageItem(
-            key = "top_level_google",
-            title = "Google",
-            summary = "Google services and preferences",
-            iconRes = R.drawable.ic_google,
-            monoIcon = Icons.Outlined.AccountCircle,
-            tintIcon = false,
-        ),
+            key = "top_level_about_device",
+            title = stringResource(R.string.about_settings),
+            summary = remember { aboutDeviceSummary() },
+            icon = Icons.Outlined.Info,
+            defaultIconColor = Color(0xFF1E88E5),
+        )
     )
-    if (isGoogleAvailable) builder.cardBreak()
+    builder.cardBreak()
 
-    builder.add(
-        HomepageItem(
-            key = "top_level_connected_devices",
-            title = "Connectivity",
-            summary = "Bluetooth, pairing",
-            icon = Icons.Outlined.Devices,
-            defaultSize = TileSize.SMALL,
-        )
-    )
-    builder.add(
-        HomepageItem(
-            key = "top_level_network",
-            title = "Network",
-            summary = "Network & connectivity",
-            icon = Icons.Outlined.Wifi,
-            defaultSize = TileSize.SMALL,
-        )
-    )
     builder.add(
         HomepageItem(
             key = KEY_WIFI_TOGGLE,
             title = "Wi-Fi",
             summary = wifiSummary,
             icon = Icons.Outlined.Wifi,
+            defaultIconColor = Color(0xFF1976D2),
             kind = ItemKind.TOGGLE,
             navKey = "top_level_network",
+        )
+    )
+    builder.add(
+        HomepageItem(
+            key = "top_level_network",
+            title = "Network",
+            summary = "Mobile network, SIMs, hotspot",
+            icon = Icons.Outlined.Wifi,
+            defaultIconColor = Color(0xFF00897B),
+        )
+    )
+    builder.add(
+        HomepageItem(
+            key = "top_level_connected_devices",
+            title = "Connectivity",
+            summary = "Bluetooth, pairing, Cast",
+            icon = Icons.Outlined.Devices,
+            defaultIconColor = Color(0xFF0288D1),
         )
     )
     builder.add(
@@ -184,6 +197,7 @@ fun rememberHomepageCatalog(
             title = "Airplane mode",
             summary = airplaneSummary,
             icon = Icons.Outlined.AirplanemodeActive,
+            defaultIconColor = Color(0xFF5C6BC0),
             kind = ItemKind.TOGGLE,
             navKey = "top_level_network",
         ),
@@ -197,6 +211,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.lunaris_dashboard_title),
             summary = stringResource(R.string.lunaris_dashboard_summary),
             iconRes = R.drawable.ic_settings_lunaris_filled,
+            defaultIconColor = Color(0xFF0B875B),
         )
     )
     builder.add(
@@ -205,10 +220,9 @@ fun rememberHomepageCatalog(
             title = "Wallpaper & styles",
             summary = stringResource(R.string.wallpaper_dashboard_summary),
             icon = Icons.Outlined.Wallpaper,
+            defaultIconColor = Color(0xFFF4511E),
         )
     )
-    builder.cardBreak()
-
     builder.addIf(
         isCommunalAvailable,
         HomepageItem(
@@ -216,6 +230,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.communal_settings_title),
             summary = stringResource(R.string.communal_settings_summary),
             icon = Icons.Outlined.Home,
+            defaultIconColor = Color(0xFF5E35B1),
         ),
     )
     builder.add(
@@ -224,6 +239,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.display_settings),
             summary = stringResource(R.string.display_dashboard_summary),
             icon = Icons.Outlined.LightMode,
+            defaultIconColor = Color(0xFFEF6C00),
         )
     )
     builder.add(
@@ -232,6 +248,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.sound_settings),
             summary = stringResource(R.string.sound_dashboard_summary),
             icon = Icons.Outlined.VolumeUp,
+            defaultIconColor = Color(0xFF43A047),
         )
     )
     builder.add(
@@ -240,6 +257,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.configure_notification_settings),
             summary = stringResource(R.string.notification_dashboard_summary),
             icon = Icons.Outlined.Notifications,
+            defaultIconColor = Color(0xFFE53935),
         )
     )
     builder.add(
@@ -248,6 +266,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.zen_modes_list_title),
             summary = "Do Not Disturb, custom modes",
             icon = Icons.Outlined.DoNotDisturb,
+            defaultIconColor = Color(0xFF6A1B9A),
         )
     )
     builder.cardBreak()
@@ -258,6 +277,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.apps_dashboard_title),
             summary = stringResource(R.string.app_and_notification_dashboard_summary),
             icon = Icons.Outlined.Apps,
+            defaultIconColor = Color(0xFF3949AB),
         )
     )
     builder.add(
@@ -266,6 +286,7 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.power_usage_summary_title),
             summary = "Battery usage, Battery Saver",
             icon = Icons.Outlined.BatteryStd,
+            defaultIconColor = Color(0xFF2E7D32),
         )
     )
     builder.add(
@@ -274,18 +295,11 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.storage_settings),
             summary = "Used and free space",
             icon = Icons.Outlined.Storage,
+            defaultIconColor = Color(0xFF0097A7),
         )
     )
     builder.cardBreak()
 
-    builder.add(
-        HomepageItem(
-            key = "top_level_accessibility",
-            title = stringResource(R.string.accessibility_settings),
-            summary = stringResource(R.string.accessibility_settings_summary),
-            icon = Icons.Outlined.Accessibility,
-        )
-    )
     if (isSafetyCenterAvailable) {
         builder.add(
             HomepageItem(
@@ -293,6 +307,7 @@ fun rememberHomepageCatalog(
                 title = stringResource(R.string.safety_center_title),
                 summary = stringResource(R.string.safety_center_summary),
                 icon = Icons.Outlined.GppGood,
+                defaultIconColor = Color(0xFF00897B),
             )
         )
     } else {
@@ -302,6 +317,7 @@ fun rememberHomepageCatalog(
                 title = stringResource(R.string.security_settings_title),
                 summary = stringResource(R.string.security_dashboard_summary),
                 icon = Icons.Outlined.Lock,
+                defaultIconColor = Color(0xFF3949AB),
             )
         )
         builder.add(
@@ -310,6 +326,7 @@ fun rememberHomepageCatalog(
                 title = stringResource(R.string.privacy_dashboard_title),
                 summary = stringResource(R.string.privacy_dashboard_summary),
                 icon = Icons.Outlined.PrivacyTip,
+                defaultIconColor = Color(0xFF0277BD),
             )
         )
     }
@@ -319,6 +336,16 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.location_settings_title),
             summary = "App access to location",
             icon = Icons.Outlined.LocationOn,
+            defaultIconColor = Color(0xFF00838F),
+        )
+    )
+    builder.add(
+        HomepageItem(
+            key = "top_level_accounts",
+            title = stringResource(R.string.account_dashboard_title_with_passkeys),
+            summary = "Accounts, passkeys, sync",
+            icon = Icons.Outlined.AccountCircle,
+            defaultIconColor = Color(0xFF7B1FA2),
         )
     )
     builder.addIf(
@@ -328,15 +355,8 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.emergency_settings_preference_title),
             summary = stringResource(R.string.emergency_dashboard_summary),
             icon = Icons.Outlined.Emergency,
+            defaultIconColor = Color(0xFFD32F2F),
         ),
-    )
-    builder.add(
-        HomepageItem(
-            key = "top_level_accounts",
-            title = stringResource(R.string.account_dashboard_title_with_passkeys),
-            summary = "Accounts, passkeys, sync",
-            icon = Icons.Outlined.AccountCircle,
-        )
     )
     builder.addIf(
         isWellbeingAvailable,
@@ -345,7 +365,17 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.wellbeing_title),
             summary = "Screen time, app timers",
             icon = Icons.Outlined.SelfImprovement,
+            defaultIconColor = Color(0xFF00897B),
         ),
+    )
+    builder.add(
+        HomepageItem(
+            key = "top_level_accessibility",
+            title = stringResource(R.string.accessibility_settings),
+            summary = stringResource(R.string.accessibility_settings_summary),
+            icon = Icons.Outlined.Accessibility,
+            defaultIconColor = Color(0xFF1E88E5),
+        )
     )
     builder.cardBreak()
 
@@ -355,7 +385,19 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.header_category_system),
             summary = stringResource(R.string.system_dashboard_summary),
             icon = Icons.Outlined.Settings,
+            defaultIconColor = Color(0xFF546E7A),
         )
+    )
+    builder.addIf(
+        isGoogleAvailable,
+        HomepageItem(
+            key = "top_level_google",
+            title = "Google",
+            summary = "Google services and preferences",
+            iconRes = R.drawable.ic_google,
+            monoIcon = Icons.Outlined.AccountCircle,
+            tintIcon = false,
+        ),
     )
     builder.addIf(
         isSupportAvailable,
@@ -364,15 +406,8 @@ fun rememberHomepageCatalog(
             title = stringResource(R.string.page_tab_title_support),
             summary = stringResource(R.string.support_summary),
             icon = Icons.Outlined.HelpOutline,
+            defaultIconColor = Color(0xFF5C6BC0),
         ),
-    )
-    builder.add(
-        HomepageItem(
-            key = "top_level_about_device",
-            title = stringResource(R.string.about_settings),
-            summary = "Model, Android version, legal info",
-            icon = Icons.Outlined.Info,
-        )
     )
     builder.cardBreak()
     builder.add(

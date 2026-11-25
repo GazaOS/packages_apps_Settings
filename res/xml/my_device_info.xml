@@ -27,6 +27,12 @@
         android:selectable="false"
         settings:isPreferenceVisible="false"/>
 
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="gazaos_about_info"
+        android:order="-10"
+        android:layout="@layout/about_phone_info"
+        android:selectable="false" />
+
     <PreferenceCategory
         android:key="basic_info_category"
         android:selectable="false"

@@ -93,11 +93,7 @@ private val ROW_GAP_THICKNESS = 2.dp
 private val SPLIT_CARD_GAP = 3.dp
 
 internal val SEARCH_HINTS = listOf(
-    "Are you searching something?",
-    "Click here to search",
-    "Lost? Tap to search",
-    "What are we looking for today?",
-    "Psst… search lives down here",
+    "Search settings",
 )
 
 data class TileStyle(
@@ -106,7 +102,7 @@ data class TileStyle(
     val showSummaries: Boolean,
     val dividerStyle: DividerStyle,
     val iconColor: Color? = null,
-    val iconShape: IconShape = IconShape.CIRCLE,
+    val iconShape: IconShape = IconShape.SQUIRCLE,
     val iconPosition: IconPosition = IconPosition.START,
     val chevronStyle: ChevronStyle = ChevronStyle.PLAIN,
 )
@@ -132,6 +128,7 @@ internal fun TileSize.fixedHeight(): Dp? = when (this) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun IconShape.containerShape(): Shape = when (this) {
+    IconShape.SQUIRCLE -> RoundedCornerShape(percent = 30)
     IconShape.CIRCLE -> CircleShape
     IconShape.ARROW -> MaterialShapes.Arrow.toShape()
     IconShape.PILL -> MaterialShapes.Pill.toShape()
@@ -284,7 +281,7 @@ internal fun TileBody(
     }
     val summary = item.summary?.takeIf { style.showSummaries }
     val isToggle = item.kind == ItemKind.TOGGLE
-    val iconColor = item.iconColor ?: style.iconColor
+    val iconColor = item.iconColor ?: style.iconColor ?: item.defaultIconColor
     val iconShape = (item.iconShape ?: style.iconShape).containerShape()
     val iconAtEnd = (item.iconPosition ?: style.iconPosition) == IconPosition.END
     val chevron = style.chevronStyle
@@ -718,7 +715,7 @@ internal fun HomepageHeader(
             .padding(
                 start = 12.dp,
                 end = 12.dp,
-                top = if (compact) 24.dp else 74.dp,
+                top = if (compact) 14.dp else 74.dp,
                 bottom = if (compact) 4.dp else 12.dp,
             ),
         horizontalArrangement = Arrangement.SpaceBetween,

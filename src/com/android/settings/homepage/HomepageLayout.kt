@@ -63,7 +63,7 @@ enum class TileSize(val width: TileWidth, val height: TileHeight) {
 
 enum class SearchBarPosition { TOP, BOTTOM, INLINE, HIDDEN }
 enum class IconStyle { ACCENT, PLAIN, FILLED }
-enum class IconShape { CIRCLE, ARROW, PILL, TRIANGLE, GEM, COOKIE_4, COOKIE_6, CLOVER_4 }
+enum class IconShape { SQUIRCLE, CIRCLE, ARROW, PILL, TRIANGLE, GEM, COOKIE_4, COOKIE_6, CLOVER_4 }
 enum class IconPosition { START, END }
 enum class ChevronStyle {
     PLAIN,
@@ -89,8 +89,8 @@ data class HeaderConfig(
     val customTitle: String? = null,
     val showAvatar: Boolean = true,
     val showGreeting: Boolean = false,
-    val size: HeaderSize = HeaderSize.LARGE,
-    val avatarShape: IconShape = IconShape.COOKIE_4,
+    val size: HeaderSize = HeaderSize.COMPACT,
+    val avatarShape: IconShape = IconShape.CIRCLE,
 )
 
 data class HomepageLayout(
@@ -103,18 +103,18 @@ data class HomepageLayout(
     val wallpaperCards: Set<String> = emptySet(),
     val iconColor: Int? = null,
     val iconColors: Map<String, Int> = emptyMap(),
-    val iconShape: IconShape = IconShape.CIRCLE,
+    val iconShape: IconShape = IconShape.SQUIRCLE,
     val iconShapes: Map<String, IconShape> = emptyMap(),
     val iconPosition: IconPosition = IconPosition.START,
     val iconPositions: Map<String, IconPosition> = emptyMap(),
     val header: HeaderConfig = HeaderConfig(),
-    val searchBar: SearchBarPosition = SearchBarPosition.BOTTOM,
+    val searchBar: SearchBarPosition = SearchBarPosition.TOP,
     val searchBarBreak: Boolean = false,
     val bottomBarGlass: Boolean = false,
     val showSummaries: Boolean = true,
-    val iconStyle: IconStyle = IconStyle.ACCENT,
+    val iconStyle: IconStyle = IconStyle.FILLED,
     val chevronStyle: ChevronStyle = ChevronStyle.PLAIN,
-    val cornerStyle: CornerStyle = CornerStyle.ROUNDED,
+    val cornerStyle: CornerStyle = CornerStyle.SOFT,
     val dividerStyle: DividerStyle = DividerStyle.INSET,
 ) {
 
@@ -197,7 +197,7 @@ data class HomepageLayout(
         copy(iconShapes = iconShapes + (key to shape))
 
     fun resetIconShape(): HomepageLayout =
-        if (iconShape != IconShape.CIRCLE) copy(iconShape = IconShape.CIRCLE) else this
+        if (iconShape != IconShape.SQUIRCLE) copy(iconShape = IconShape.SQUIRCLE) else this
 
     fun resetIconShape(key: String): HomepageLayout =
         if (key in iconShapes) copy(iconShapes = iconShapes - key) else this

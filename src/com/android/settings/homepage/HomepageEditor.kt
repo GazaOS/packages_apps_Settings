@@ -931,8 +931,8 @@ internal fun AppearancePanel(
                     ShapeRow(
                         label = "Icon shape",
                         shape = layout.iconShape,
-                        overridden = layout.iconShape != IconShape.CIRCLE,
-                        inheritedFrom = "circle",
+                        overridden = layout.iconShape != IconShape.SQUIRCLE,
+                        inheritedFrom = "squircle",
                         onClick = onPickIconShape,
                         onReset = { onLayout(layout.resetIconShape()) },
                         iconStyle = layout.iconStyle,
@@ -1199,6 +1199,7 @@ internal fun IconStyle.displayName(): String = when (this) {
 }
 
 internal fun IconShape.displayName(): String = when (this) {
+    IconShape.SQUIRCLE -> "Squircle"
     IconShape.CIRCLE -> "Circle"
     IconShape.ARROW -> "Arrow"
     IconShape.PILL -> "Pill"
