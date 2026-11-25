@@ -42,8 +42,10 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int DELAY_TIMER_MILLIS = 500;
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
-    private static final String KEY_GAZAOS_VERSION_PROP = "ro.gazaos.build.version";
-    private static final String KEY_CRDROID_VERSION_PROP = "ro.crdroid.build.version";
+    private static final String KEY_GAZAOS_BUILD_VERSION_PROP = "ro.gazaos.build.version";
+    private static final String KEY_GAZAOS_VERSION_PROP = "ro.gazaos.version";
+    private static final String KEY_CRDROID_BUILD_VERSION_PROP = "ro.crdroid.build.version";
+    private static final String KEY_CRDROID_VERSION_PROP = "ro.crdroid.version";
     private static final String KEY_LINEAGE_VERSION_PROP = "ro.lunaris.build.version";
 
     private static final String PLATLOGO_PACKAGE_NAME = "org.lineageos.lineageparts";
@@ -79,13 +81,16 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
 
     @Override
     public CharSequence getSummary() {
-        String version = SystemProperties.get(KEY_GAZAOS_VERSION_PROP);
-        if (!TextUtils.isEmpty(version)) {
-            return version;
-        }
-        String crVersion = SystemProperties.get(KEY_CRDROID_VERSION_PROP);
-        if (!TextUtils.isEmpty(crVersion)) {
-            return crVersion;
+        for (String prop : new String[] {
+                KEY_GAZAOS_BUILD_VERSION_PROP,
+                KEY_GAZAOS_VERSION_PROP,
+                KEY_CRDROID_BUILD_VERSION_PROP,
+                KEY_CRDROID_VERSION_PROP
+        }) {
+            String value = SystemProperties.get(prop);
+            if (!TextUtils.isEmpty(value)) {
+                return value;
+            }
         }
         return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
                 mContext.getString(R.string.unknown));

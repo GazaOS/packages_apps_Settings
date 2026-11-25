@@ -438,5 +438,10 @@
     <!-- Palestine Solidarity & Support -->
     <string name="palestine_support_title">Palestine Solidarity &amp; Support</string>
     <string name="palestine_support_summary">Stand with Palestine — Humanitarian relief &amp; aid resources</string>
-    <string name="palestine_support_message">GazaOS stands in unwavering solidarity with the people of Palestine. Dedicated to peace, dignity, and humanitarian support.</string>
+    <string name="palestine_support_message">GazaOS stands in unwavering solidarity with the people of Palestine. Dedicated to freedom, dignity, and humanitarian support.</string>
+    <string name="palestine_support_resources_hint">Verified humanitarian relief organizations:</string>
+    <string name="palestine_support_prcs">Palestinian Red Crescent Society (PRCS)</string>
+    <string name="palestine_support_prcs_short">Open PRCS</string>
+    <string name="palestine_support_map">Medical Aid for Palestinians (MAP)</string>
+    <string name="palestine_support_unrwa">UNRWA Relief &amp; Works</string>
 </resources>

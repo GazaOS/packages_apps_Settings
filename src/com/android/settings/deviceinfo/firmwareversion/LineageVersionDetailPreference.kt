@@ -44,7 +44,7 @@ class LineageVersionDetailPreference :
         get() = "lineage_version"
 
     override val title: Int
-        get() = org.lineageos.platform.internal.R.string.lineage_version
+        get() = R.string.gazaos_version
 
     override val indexable
         get() = false
@@ -63,13 +63,16 @@ class LineageVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence {
-        val gazaosVer = SystemProperties.get(GAZAOS_VERSION_PROPERTY)
-        if (!gazaosVer.isNullOrEmpty()) {
-            return gazaosVer
-        }
-        val crVer = SystemProperties.get(CRDROID_VERSION_PROPERTY)
-        if (!crVer.isNullOrEmpty()) {
-            return crVer
+        for (prop in arrayOf(
+            GAZAOS_BUILD_VERSION_PROPERTY,
+            GAZAOS_VERSION_PROPERTY,
+            CRDROID_BUILD_VERSION_PROPERTY,
+            CRDROID_VERSION_PROPERTY,
+        )) {
+            val value = SystemProperties.get(prop)
+            if (!value.isNullOrEmpty()) {
+                return value
+            }
         }
         return SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown))
     }
@@ -111,8 +114,10 @@ class LineageVersionDetailPreference :
         const val ACTIVITY_TRIGGER_COUNT = 3
         const val DELAY_TIMER_MILLIS = 500L
 
-        const val GAZAOS_VERSION_PROPERTY: String = "ro.gazaos.build.version"
-        const val CRDROID_VERSION_PROPERTY: String = "ro.crdroid.build.version"
+        const val GAZAOS_BUILD_VERSION_PROPERTY: String = "ro.gazaos.build.version"
+        const val GAZAOS_VERSION_PROPERTY: String = "ro.gazaos.version"
+        const val CRDROID_BUILD_VERSION_PROPERTY: String = "ro.crdroid.build.version"
+        const val CRDROID_VERSION_PROPERTY: String = "ro.crdroid.version"
         const val LINEAGE_VERSION_PROPERTY: String = "ro.lunaris.build.version"
 
         const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"

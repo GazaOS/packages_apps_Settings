@@ -19,6 +19,8 @@
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android">
 
     <!-- Dashboard/homepage icon colors -->
+    <color name="homepage_lunaris_foreground">#6EE7B7</color>
+    <color name="homepage_lunaris_background">#0D2B22</color>
     <color name="homepage_blue_variant_fg">@*android:color/accent_device_default_dark</color>
     <color name="homepage_blue_variant_bg">@android:color/system_neutral1_600</color>
     <color name="homepage_blue_fg">@*android:color/accent_device_default_dark</color>
@@ -115,5 +117,12 @@
 
     <!-- Keyboard a11y input dialog -->
     <color name="input_dialog_slider_progress">@android:color/system_on_primary_container_dark</color>
+
+    <!-- GazaOS About Phone Mockup -->
+    <color name="gazaos_about_card_bg">#111916</color>
+    <color name="gazaos_about_card_stroke">#21322B</color>
+    <color name="gazaos_about_chip_bg">#182420</color>
+    <color name="gazaos_about_bezel">#33443D</color>
+    <color name="gazaos_about_accent">#34D399</color>
 </resources>
 
