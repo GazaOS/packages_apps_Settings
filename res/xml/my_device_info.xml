@@ -65,6 +65,14 @@
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController"/>
 
+        <!-- GazaOS & Developer info -->
+        <Preference
+            android:key="gazaos_dev_info"
+            android:order="3"
+            android:title="@string/gazaos_dev_info_title"
+            android:summary="@string/gazaos_dev_info_summary"
+            android:fragment="com.android.settings.deviceinfo.aboutphone.GazaOsDevInfoFragment" />
+
         <!-- Account name -->
         <Preference
             android:key="branded_account"

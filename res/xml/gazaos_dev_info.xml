@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 GazaOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="gazaos_dev_info_screen"
+    android:title="@string/gazaos_dev_info_title">
+
+    <PreferenceCategory
+        android:key="gazaos_dev_rom_category"
+        android:title="@string/gazaos_dev_category_rom">
+
+        <Preference
+            android:key="gazaos_dev_version"
+            android:title="@string/gazaos_version"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_edition"
+            android:title="@string/gazaos_build_type"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.LunarisBuildTypePreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_device"
+            android:title="@string/about_device_name"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.AboutDeviceNamePreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_build_date"
+            android:title="@string/gazaos_dev_build_date_title"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.GazaOsBuildDatePreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_android"
+            android:title="@string/firmware_version"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_security"
+            android:title="@string/security_patch"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.SecurityPatchLevelPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_kernel"
+            android:title="@string/kernel_version"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.KernelVersionPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_build_number"
+            android:title="@string/build_number"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="gazaos_dev_hardware_category"
+        android:title="@string/gazaos_dev_category_hardware">
+
+        <Preference
+            android:key="gazaos_dev_model"
+            android:title="@string/model_info"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_platform"
+            android:title="@string/platform_revision"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.PlatformRevisionPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_ram"
+            android:title="@string/total_ram"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.TotalRAMPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_hw_revision"
+            android:title="@string/hardware_revision"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.HardwareRevisionPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="gazaos_dev_team_category"
+        android:title="@string/gazaos_dev_category_team">
+
+        <Preference
+            android:key="gazaos_dev_maintainer"
+            android:title="@string/Paranoid_maintainer"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.ParanoidMaintainerPreferenceController" />
+
+        <Preference
+            android:key="gazaos_dev_lead"
+            android:title="@string/gazaos_dev_lead_title"
+            android:summary="@string/gazaos_dev_lead_summary"
+            settings:enableCopying="true">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/Gtajisan" />
+        </Preference>
+
+        <Preference
+            android:key="gazaos_dev_stone_maintainer"
+            android:title="@string/gazaos_dev_stone_maintainer_title"
+            android:summary="@string/gazaos_dev_stone_maintainer_summary"
+            settings:enableCopying="true">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/Parvez52" />
+        </Preference>
+
+        <Preference
+            android:key="gazaos_dev_architecture"
+            android:title="@string/gazaos_dev_architecture_title"
+            android:summary="@string/gazaos_dev_architecture_summary"
+            android:selectable="false"
+            settings:enableCopying="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="gazaos_dev_community_category"
+        android:title="@string/gazaos_dev_category_community">
+
+        <Preference
+            android:key="gazaos_dev_github"
+            android:title="@string/gazaos_dev_github_title"
+            android:summary="@string/gazaos_dev_github_summary">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/GazaOS" />
+        </Preference>
+
+        <Preference
+            android:key="gazaos_dev_website"
+            android:title="@string/gazaos_dev_website_title"
+            android:summary="@string/gazaos_dev_website_summary">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://gazaos.github.io/" />
+        </Preference>
+
+        <Preference
+            android:key="gazaos_dev_telegram"
+            android:title="@string/gazaos_dev_telegram_title"
+            android:summary="@string/gazaos_dev_telegram_summary">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://t.me/GazaOS" />
+        </Preference>
+
+        <Preference
+            android:key="gazaos_dev_palestine"
+            android:title="@string/palestine_support_title"
+            android:summary="@string/palestine_support_summary"
+            android:icon="@drawable/ic_palestine_flag"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.PalestineSupportPreferenceController" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

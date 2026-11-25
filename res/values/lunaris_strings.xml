@@ -452,4 +452,25 @@
     <string name="palestine_support_prcs_short">Open PRCS</string>
     <string name="palestine_support_map">Medical Aid for Palestinians (MAP)</string>
     <string name="palestine_support_unrwa">UNRWA Relief &amp; Works</string>
+
+    <!-- GazaOS Developer & System Info Menu -->
+    <string name="gazaos_dev_info_title">GazaOS &amp; Developer info</string>
+    <string name="gazaos_dev_info_summary">Team, ROM build details, hardware specs &amp; links</string>
+    <string name="gazaos_dev_category_rom">GazaOS &amp; System</string>
+    <string name="gazaos_dev_category_hardware">Hardware &amp; Specs</string>
+    <string name="gazaos_dev_category_team">Developers &amp; Maintainers</string>
+    <string name="gazaos_dev_category_community">Community &amp; Solidarity</string>
+    <string name="gazaos_dev_build_date_title">Build date</string>
+    <string name="gazaos_dev_lead_title">Lead developer</string>
+    <string name="gazaos_dev_lead_summary">Farhan Muh Tasim (@Gtajisan / @frnAlt)</string>
+    <string name="gazaos_dev_stone_maintainer_title">Device maintainer (stone)</string>
+    <string name="gazaos_dev_stone_maintainer_summary">Masud Parvez (@Parvez52)</string>
+    <string name="gazaos_dev_architecture_title">ROM architecture</string>
+    <string name="gazaos_dev_architecture_summary">Hybrid AOSP 16.2 · Lunaris-AOSP, crDroid &amp; LineageOS</string>
+    <string name="gazaos_dev_github_title">Source code</string>
+    <string name="gazaos_dev_github_summary">github.com/GazaOS</string>
+    <string name="gazaos_dev_website_title">Official website</string>
+    <string name="gazaos_dev_website_summary">gazaos.github.io</string>
+    <string name="gazaos_dev_telegram_title">Telegram community</string>
+    <string name="gazaos_dev_telegram_summary">t.me/GazaOS</string>
 </resources>
