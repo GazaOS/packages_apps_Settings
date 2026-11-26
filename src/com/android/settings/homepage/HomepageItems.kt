@@ -30,7 +30,6 @@ import androidx.compose.material.icons.outlined.Emergency
 import androidx.compose.material.icons.outlined.GppGood
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Lock
@@ -156,7 +155,7 @@ fun rememberHomepageCatalog(
             key = "top_level_about_device",
             title = stringResource(R.string.about_settings),
             summary = remember { aboutDeviceSummary() },
-            icon = Icons.Outlined.Info,
+            iconRes = R.drawable.ic_settings_about_device_filled,
             defaultIconColor = Color(0xFF1E88E5),
         )
     )
