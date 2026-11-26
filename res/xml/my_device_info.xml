@@ -31,7 +31,8 @@
         android:key="gazaos_about_info"
         android:order="-10"
         android:layout="@layout/about_phone_info"
-        android:selectable="false" />
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.aboutphone.GazaOsAboutInfoPreferenceController" />
 
     <PreferenceCategory
         android:key="basic_info_category"

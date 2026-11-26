@@ -24,7 +24,8 @@
     <com.android.settingslib.widget.LayoutPreference
         android:key="superior_info"
         android:layout="@layout/about_phone_info"
-        android:selectable="false" />
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.aboutphone.GazaOsAboutInfoPreferenceController" />
 
     <!-- Device name -->
     <Preference

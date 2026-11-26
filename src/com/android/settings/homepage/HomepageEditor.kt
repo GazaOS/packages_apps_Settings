@@ -1250,6 +1250,7 @@ internal fun HeaderSize.displayName(): String = when (this) {
 }
 
 internal fun HomepagePreset.displayName(): String = when (this) {
+    HomepagePreset.HYBRID -> "GazaOS Hybrid"
     HomepagePreset.COLOR_OS -> "ColorOS"
     HomepagePreset.HYPER_OS -> "HyperOS"
     HomepagePreset.AOSP -> "AOSP"

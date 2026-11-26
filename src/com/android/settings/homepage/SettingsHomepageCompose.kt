@@ -283,7 +283,7 @@ fun SettingsHomepageScreen(
         layout = layout.move(from, to)
     }
 
-    val cells = buildCells(layout, catalog, editing)
+    val cells = remember(layout, catalog, editing) { buildCells(layout, catalog, editing) }
     val statusBarPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -782,33 +782,31 @@ object SettingsHomepageComposeInterop {
                 onDispose { }
             }
 
-            AxionTheme {
-                SettingsHomepageScreen(
-                    onSearchClick = { onSearchClick.run() },
-                    onAvatarClick = { onAvatarClick.run() },
-                    onPreferenceClick = { onPreferenceClick.accept(it) },
-                    userName = userNameMutableState.value,
-                    avatarBitmap = avatarBitmapMutableState.value,
-                    isWifiEnabled = wifiEnabledMutableState.value,
-                    wifiSummary = wifiSummaryMutableState.value,
-                    onWifiToggle = { enabled ->
-                        onWifiToggle.accept(enabled)
-                    },
-                    isAirplaneModeOn = airplaneModeMutableState.value,
-                    airplaneSummary = airplaneSummaryMutableState.value,
-                    onAirplaneToggle = { enabled ->
-                        airplaneModeMutableState.value = enabled
-                        onAirplaneToggle.accept(enabled)
-                    },
-                    isCommunalAvailable = isCommunalAvailable,
-                    isSafetyCenterAvailable = isSafetyCenterAvailable,
-                    isEmergencyAvailable = isEmergencyAvailable,
-                    isSupportAvailable = isSupportAvailable,
-                    isWellbeingAvailable = isWellbeingAvailable,
-                    isGoogleAvailable = isGoogleAvailable,
-                    editController = controller,
-                )
-            }
+            SettingsHomepageScreen(
+                onSearchClick = { onSearchClick.run() },
+                onAvatarClick = { onAvatarClick.run() },
+                onPreferenceClick = { onPreferenceClick.accept(it) },
+                userName = userNameMutableState.value,
+                avatarBitmap = avatarBitmapMutableState.value,
+                isWifiEnabled = wifiEnabledMutableState.value,
+                wifiSummary = wifiSummaryMutableState.value,
+                onWifiToggle = { enabled ->
+                    onWifiToggle.accept(enabled)
+                },
+                isAirplaneModeOn = airplaneModeMutableState.value,
+                airplaneSummary = airplaneSummaryMutableState.value,
+                onAirplaneToggle = { enabled ->
+                    airplaneModeMutableState.value = enabled
+                    onAirplaneToggle.accept(enabled)
+                },
+                isCommunalAvailable = isCommunalAvailable,
+                isSafetyCenterAvailable = isSafetyCenterAvailable,
+                isEmergencyAvailable = isEmergencyAvailable,
+                isSupportAvailable = isSupportAvailable,
+                isWellbeingAvailable = isWellbeingAvailable,
+                isGoogleAvailable = isGoogleAvailable,
+                editController = controller,
+            )
         }
     }
 

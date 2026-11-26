@@ -84,7 +84,7 @@ enum class DividerStyle {
 
 enum class HeaderSize { LARGE, COMPACT }
 
-enum class HomepagePreset { COLOR_OS, HYPER_OS, AOSP }
+enum class HomepagePreset { HYBRID, COLOR_OS, HYPER_OS, AOSP }
 
 data class HeaderConfig(
     val showTitle: Boolean = true,
@@ -92,7 +92,7 @@ data class HeaderConfig(
     val showAvatar: Boolean = true,
     val showGreeting: Boolean = false,
     val size: HeaderSize = HeaderSize.COMPACT,
-    val avatarShape: IconShape = IconShape.CIRCLE,
+    val avatarShape: IconShape = IconShape.SQUIRCLE,
 )
 
 data class HomepageLayout(
@@ -115,7 +115,7 @@ data class HomepageLayout(
     val bottomBarGlass: Boolean = false,
     val showSummaries: Boolean = true,
     val iconStyle: IconStyle = IconStyle.FILLED,
-    val chevronStyle: ChevronStyle = ChevronStyle.PLAIN,
+    val chevronStyle: ChevronStyle = ChevronStyle.CONTAINED,
     val cornerStyle: CornerStyle = CornerStyle.ROUNDED,
     val dividerStyle: DividerStyle = DividerStyle.INSET,
 ) {
@@ -237,6 +237,18 @@ data class HomepageLayout(
         if (key in sizes) copy(sizes = sizes - key) else this
 
     fun applyPreset(preset: HomepagePreset): HomepageLayout = when (preset) {
+        HomepagePreset.HYBRID -> copy(
+            sizes = emptyMap(),
+            header = header.copy(size = HeaderSize.COMPACT, avatarShape = IconShape.SQUIRCLE),
+            searchBar = SearchBarPosition.TOP,
+            searchBarBreak = false,
+            iconStyle = IconStyle.FILLED,
+            iconShape = IconShape.SQUIRCLE,
+            chevronStyle = ChevronStyle.CONTAINED,
+            cornerStyle = CornerStyle.ROUNDED,
+            dividerStyle = DividerStyle.INSET,
+        )
+
         HomepagePreset.COLOR_OS -> copy(
             sizes = emptyMap(),
             header = header.copy(size = HeaderSize.COMPACT, avatarShape = IconShape.CIRCLE),
@@ -244,22 +256,21 @@ data class HomepageLayout(
             searchBarBreak = false,
             iconStyle = IconStyle.FILLED,
             iconShape = IconShape.SQUIRCLE,
+            chevronStyle = ChevronStyle.PLAIN,
             cornerStyle = CornerStyle.ROUNDED,
             dividerStyle = DividerStyle.INSET,
         )
 
         HomepagePreset.HYPER_OS -> copy(
-            sizes = mapOf(
-                KEY_WIFI_TOGGLE to TileSize.ROW,
-                "top_level_connected_devices" to TileSize.ROW,
-            ),
-            header = header.copy(size = HeaderSize.COMPACT, avatarShape = IconShape.CIRCLE),
+            sizes = emptyMap(),
+            header = header.copy(size = HeaderSize.COMPACT, avatarShape = IconShape.SQUIRCLE),
             searchBar = SearchBarPosition.TOP,
-            searchBarBreak = false,
+            searchBarBreak = true,
             iconStyle = IconStyle.FILLED,
             iconShape = IconShape.SQUIRCLE,
+            chevronStyle = ChevronStyle.CONTAINED,
             cornerStyle = CornerStyle.SOFT,
-            dividerStyle = DividerStyle.INSET,
+            dividerStyle = DividerStyle.SPLIT,
         )
 
         HomepagePreset.AOSP -> copy(
@@ -272,6 +283,7 @@ data class HomepageLayout(
             searchBarBreak = false,
             iconStyle = IconStyle.ACCENT,
             iconShape = IconShape.CIRCLE,
+            chevronStyle = ChevronStyle.PLAIN,
             cornerStyle = CornerStyle.ROUNDED,
             dividerStyle = DividerStyle.INSET,
         )
@@ -281,13 +293,24 @@ data class HomepageLayout(
         searchBar == SearchBarPosition.TOP &&
             iconStyle == IconStyle.FILLED &&
             iconShape == IconShape.SQUIRCLE &&
+            chevronStyle == ChevronStyle.CONTAINED &&
             cornerStyle == CornerStyle.ROUNDED &&
+            dividerStyle == DividerStyle.INSET &&
+            sizes.isEmpty() -> HomepagePreset.HYBRID
+
+        searchBar == SearchBarPosition.TOP &&
+            iconStyle == IconStyle.FILLED &&
+            iconShape == IconShape.SQUIRCLE &&
+            chevronStyle == ChevronStyle.PLAIN &&
+            cornerStyle == CornerStyle.ROUNDED &&
+            dividerStyle == DividerStyle.INSET &&
             sizes.isEmpty() -> HomepagePreset.COLOR_OS
 
         searchBar == SearchBarPosition.TOP &&
             iconStyle == IconStyle.FILLED &&
             iconShape == IconShape.SQUIRCLE &&
-            cornerStyle == CornerStyle.SOFT -> HomepagePreset.HYPER_OS
+            cornerStyle == CornerStyle.SOFT &&
+            dividerStyle == DividerStyle.SPLIT -> HomepagePreset.HYPER_OS
 
         searchBar == SearchBarPosition.BOTTOM &&
             iconStyle == IconStyle.ACCENT &&
